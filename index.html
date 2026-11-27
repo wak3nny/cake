@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anastasia Pastry — Авторские торты и бенто • Бугульма</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        cream: '#FAF7F2',
+        card: '#FFFFFF',
+        border: '#EBE3D5',
+        chocolate: '#2C1E16',
+        berry: '#B83B5E',
+        caramel: '#C68B59',
+        softberry: '#F5E1E8',
+        softcaramel: '#FDF0E3',
+      },
+      fontFamily: {
+        serif: ['Cormorant Garamond', 'serif'],
+        sans: ['Plus Jakarta Sans', 'sans-serif'],
+      }
+    }
+  }
+}
+</script>
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Plus Jakarta Sans', sans-serif; background: #FAF7F2; color: #2C1E16; }
+  h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; }
+  
+  .radio-card { transition: all 0.2s ease; cursor: pointer; }
+  .radio-card:hover { border-color: #C68B59; }
+  .radio-card.active { border-color: #B83B5E; background: #FDF6F8; box-shadow: 0 0 0 1px #B83B5E; }
+  
+  .toggle-track { width: 44px; height: 24px; border-radius: 12px; background: #EBE3D5; position: relative; cursor: pointer; transition: background 0.3s; }
+  .toggle-track.active { background: #B83B5E; }
+  .toggle-knob { width: 20px; height: 20px; border-radius: 50%; background: white; position: absolute; top: 2px; left: 2px; transition: transform 0.3s; box-shadow: 0 1px 3px rgba(0,0,0,0.15); }
+  .toggle-track.active .toggle-knob { transform: translateX(20px); }
+  
+  .tag-btn { transition: all 0.15s ease; }
+  .tag-btn:hover { background: #B83B5E; color: white; }
+  
+  .cake-text { font-family: 'Cormorant Garamond', serif; color: #2C1E16; font-weight: 600; text-align: center; line-height: 1.15; word-break: break-word; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  
+  .portfolio-card { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+  .portfolio-card:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(44,30,22,0.08); }
+  
+  .filter-tab { transition: all 0.2s; }
+  .filter-tab.active { background: #B83B5E; color: white; border-color: #B83B5E; }
+  
+  .lightbox { display: none; position: fixed; inset: 0; background: rgba(44,30,22,0.92); z-index: 9999; align-items: center; justify-content: center; padding: 20px; }
+  .lightbox.open { display: flex; }
+  
+  .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(44,30,22,0.6); z-index: 9998; align-items: center; justify-content: center; padding: 16px; }
+  .modal-overlay.open { display: flex; }
+  
+  .sticky-header { backdrop-filter: blur(12px); background: rgba(250,247,242,0.92); }
+  
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+  .animate-in { animation: fadeUp 0.4s ease forwards; }
+  
+  .cross-section { position: relative; width: 48px; height: 48px; border-radius: 50%; overflow: hidden; border: 2px solid #EBE3D5; }
+  .cross-section .top-half { position: absolute; top: 0; left: 0; right: 0; height: 50%; }
+  .cross-section .bottom-half { position: absolute; bottom: 0; left: 0; right: 0; height: 50%; }
+  
+  .cupcake-mini { display: inline-flex; flex-direction: column; align-items: center; }
+</style>
+</head>
+<body class="min-h-screen">
+
+<!-- HEADER -->
+<header class="sticky-header sticky top-0 z-50 border-b border-border">
+  <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+    <div class="min-w-0">
+      <h1 class="font-serif text-xl md:text-2xl font-semibold text-chocolate leading-tight truncate">Anastasia Pastry</h1>
+      <p class="text-xs text-chocolate/60 hidden sm:block">Авторские торты и бенто • Бугульма</p>
+    </div>
+    <div class="flex items-center gap-2 md:gap-3">
+      <div class="hidden sm:flex items-center gap-1.5 bg-softcaramel px-2.5 py-1.5 rounded-full text-xs font-medium text-chocolate">
+        <span>5.0 ★</span>
+        <span class="text-chocolate/50">Авито (37)</span>
+      </div>
+      <a href="#constructor" class="bg-berry text-white text-xs md:text-sm font-medium px-3 md:px-4 py-2 rounded-full hover:bg-berry/90 transition whitespace-nowrap">Собрать торт</a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="max-w-6xl mx-auto px-4 pt-10 pb-8 md:pt-16 md:pb-12">
+  <div class="max-w-2xl">
+    <h2 class="font-serif text-3xl md:text-5xl font-semibold text-chocolate leading-[1.1] mb-4">Бенто-торты, капкейки и десерты ручной работы в&nbsp;Бугульме</h2>
+    <p class="text-base md:text-lg text-chocolate/70 mb-6 leading-relaxed">Натуральные начинки, индивидуальный дизайн с вашей надписью и бережная доставка по городу. Готовим с душой к вашему празднику.</p>
+    <div class="flex flex-wrap gap-3 mb-8">
+      <a href="#constructor" class="bg-berry text-white font-medium px-5 py-3 rounded-full hover:bg-berry/90 transition text-sm md:text-base">Собрать торт в конструкторе</a>
+      <a href="#portfolio" class="border border-border text-chocolate font-medium px-5 py-3 rounded-full hover:bg-white transition text-sm md:text-base">Посмотреть портфолио</a>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+      <div class="bg-white border border-border rounded-2xl p-4 text-center">
+        <p class="font-serif text-2xl font-semibold text-berry">от 1 500 ₽</p>
+        <p class="text-xs text-chocolate/60 mt-1">Бенто-торт 10 см</p>
+      </div>
+      <div class="bg-white border border-border rounded-2xl p-4 text-center">
+        <p class="font-serif text-2xl font-semibold text-caramel">5.0 ★</p>
+        <p class="text-xs text-chocolate/60 mt-1">37 отзывов на Авито</p>
+      </div>
+      <div class="bg-white border border-border rounded-2xl p-4 text-center">
+        <p class="font-serif text-2xl font-semibold text-chocolate">день в день</p>
+        <p class="text-xs text-chocolate/60 mt-1">Срочные заказы</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONSTRUCTOR -->
+<section id="constructor" class="max-w-6xl mx-auto px-4 py-10 md:py-14">
+  <div class="text-center mb-8">
+    <h2 class="font-serif text-3xl md:text-4xl font-semibold text-chocolate mb-2">Собери свой бенто</h2>
+    <p class="text-chocolate/60 text-sm md:text-base">Выбери формат, начинку и надпись — увидишь результат сразу</p>
+  </div>
+  
+  <div class="grid grid-cols-1 lg:grid-cols-5 gap-6 lg:gap-8">
+    <!-- PREVIEW -->
+    <div class="lg:col-span-2 order-1">
+      <div class="bg-white border border-border rounded-3xl p-6 sticky top-20">
+        <div class="relative flex items-center justify-center mb-4" id="cakePreviewWrap">
+          <!-- SVG Cake Box -->
+          <svg viewBox="0 0 280 280" class="w-full max-w-[240px] md:max-w-[280px]" id="cakeSVG">
+            <!-- Box -->
+            <rect x="20" y="20" width="240" height="240" rx="8" fill="#F5EDE0" stroke="#D4C4A8" stroke-width="1.5"/>
+            <rect x="28" y="28" width="224" height="224" rx="4" fill="#FAF7F2" stroke="#E8DCC8" stroke-width="1"/>
+            <!-- Ribbon horizontal -->
+            <rect x="20" y="130" width="240" height="20" fill="#B83B5E" opacity="0.15"/>
+            <!-- Ribbon vertical -->
+            <rect x="130" y="20" width="20" height="240" fill="#B83B5E" opacity="0.15"/>
+            <!-- Ribbon bow -->
+            <ellipse cx="140" cy="140" rx="18" ry="10" fill="#B83B5E" opacity="0.3"/>
+            <ellipse cx="125" cy="136" rx="12" ry="7" fill="#B83B5E" opacity="0.4" transform="rotate(-20 125 136)"/>
+            <ellipse cx="155" cy="136" rx="12" ry="7" fill="#B83B5E" opacity="0.4" transform="rotate(20 155 136)"/>
+            <!-- Cake circle -->
+            <circle cx="140" cy="140" r="85" fill="#FFFDF8" stroke="#EBE3D5" stroke-width="2"/>
+            <circle cx="140" cy="140" r="80" fill="none" stroke="#F0E8DA" stroke-width="0.5" stroke-dasharray="2,4"/>
+            <!-- Cream edge decoration -->
+            <circle cx="140" cy="140" r="78" fill="none" stroke="#F5EDE0" stroke-width="3" opacity="0.6"/>
+          </svg>
+          <!-- Text overlay -->
+          <div class="absolute inset-0 flex items-center justify-center pointer-events-none" style="padding: 60px 50px;">
+            <div id="cakeTextDisplay" class="cake-text w-full h-full" style="font-size: 18px; max-width: 140px; max-height: 100px;">С днём рождения!</div>
+          </div>
+        </div>
+        
+        <!-- Cross-section + cupcakes -->
+        <div class="flex items-center justify-center gap-4 mt-4">
+          <div class="text-center">
+            <p class="text-[10px] text-chocolate/50 mb-1.5 uppercase tracking-wider">В разрезе</p>
+            <div class="cross-section mx-auto">
+              <div class="top-half" id="biscuitLayer" style="background: #F5E6C8;"></div>
+              <div class="bottom-half" id="fillingLayer" style="background: #C93545;"></div>
+            </div>
+          </div>
+          <div class="text-center" id="cupcakesPreview" style="display:none;">
+            <p class="text-[10px] text-chocolate/50 mb-1.5 uppercase tracking-wider">Капкейки</p>
+            <div class="flex gap-1" id="cupcakesIcons"></div>
+          </div>
+        </div>
+        
+        <div class="mt-5 pt-4 border-t border-border">
+          <div class="flex justify-between items-center">
+            <span class="text-sm text-chocolate/60">Итого:</span>
+            <span class="font-serif text-2xl font-semibold text-chocolate" id="totalPrice">1 500 ₽</span>
+          </div>
+          <div class="flex justify-between items-center mt-1">
+            <span class="text-xs text-chocolate/50" id="prepayLabel">Предоплата 50%:</span>
+            <span class="text-sm font-medium text-berry" id="prepayPrice">750 ₽</span>
+          </div>
+        </div>
+        <button onclick="openOrderModal()" class="w-full mt-4 bg-berry text-white font-medium py-3.5 rounded-full hover:bg-berry/90 transition text-sm md:text-base">Оформить этот заказ</button>
+      </div>
+    </div>
+    
+    <!-- OPTIONS -->
+    <div class="lg:col-span-3 order-2 space-y-6">
+      <!-- Format -->
+      <div class="bg-white border border-border rounded-2xl p-5">
+        <h3 class="font-serif text-lg font-semibold text-chocolate mb-3">1. Формат торта</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" id="formatOptions">
+          <div class="radio-card active border border-border rounded-xl p-3.5" data-format="bento10" data-price="1500" onclick="selectFormat(this)">
+            <p class="font-medium text-sm text-chocolate">Бенто 10 см</p>
+            <p class="text-xs text-chocolate/50 mt-0.5">400–450 г</p>
+            <p class="font-semibold text-berry mt-2">1 500 ₽</p>
+          </div>
+          <div class="radio-card border border-border rounded-xl p-3.5" data-format="bento12" data-price="1750" onclick="selectFormat(this)">
+            <p class="font-medium text-sm text-chocolate">Бенто 12 см</p>
+            <p class="text-xs text-chocolate/50 mt-0.5">600–650 г</p>
+            <p class="font-semibold text-berry mt-2">1 750 ₽</p>
+          </div>
+          <div class="radio-card border border-border rounded-xl p-3.5" data-format="bento12maxi" data-price="2200" onclick="selectFormat(this)">
+            <p class="font-medium text-sm text-chocolate">Бенто 12 MAXI</p>
+            <p class="text-xs text-chocolate/50 mt-0.5">950–1000 г, 2 слоя</p>
+            <p class="font-semibold text-berry mt-2">2 200 ₽</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Combo -->
+      <div class="bg-white border border-border rounded-2xl p-5">
+        <h3 class="font-serif text-lg font-semibold text-chocolate mb-3">2. Комбо с капкейками</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" id="comboOptions">
+          <div class="radio-card active border border-border rounded-xl p-3.5" data-combo="0" data-price="0" onclick="selectCombo(this)">
+            <p class="font-medium text-sm text-chocolate">Только торт</p>
+            <p class="font-semibold text-caramel mt-2">+0 ₽</p>
+          </div>
+          <div class="radio-card border border-border rounded-xl p-3.5" data-combo="2" data-price="400" onclick="selectCombo(this)">
+            <p class="font-medium text-sm text-chocolate">+ 2 капкейка</p>
+            <p class="font-semibold text-caramel mt-2">+400 ₽</p>
+          </div>
+          <div class="radio-card border border-border rounded-xl p-3.5" data-combo="5" data-price="1150" onclick="selectCombo(this)">
+            <p class="font-medium text-sm text-chocolate">+ 5 капкейков</p>
+            <p class="font-semibold text-caramel mt-2">+1 150 ₽</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Biscuit -->
+      <div class="bg-white border border-border rounded-2xl p-5">
+        <h3 class="font-serif text-lg font-semibold text-chocolate mb-3">3. Бисквит</h3>
+        <div class="grid grid-cols-2 gap-2.5" id="biscuitOptions">
+          <div class="radio-card active border border-border rounded-xl p-3.5 flex items-center gap-3" data-biscuit="vanilla" data-color="#F5E6C8" onclick="selectBiscuit(this)">
+            <div class="w-8 h-8 rounded-full border border-border" style="background:#F5E6C8;"></div>
+            <p class="font-medium text-sm text-chocolate">Классический ванильный</p>
+          </div>
+          <div class="radio-card border border-border rounded-xl p-3.5 flex items-center gap-3" data-biscuit="chocolate" data-color="#5C3A21" onclick="selectBiscuit(this)">
+            <div class="w-8 h-8 rounded-full border border-border" style="background:#5C3A21;"></div>
+            <p class="font-medium text-sm text-chocolate">Шоколадный</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Filling -->
+      <div class="bg-white border border-border rounded-2xl p-5">
+        <h3 class="font-serif text-lg font-semibold text-chocolate mb-3">4. Начинка</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2" id="fillingOptions">
+          <div class="radio-card active border border-border rounded-xl p-3 flex items-center gap-3" data-filling="cream-cheese" data-color="#FFF5E6" onclick="selectFilling(this)">
+            <div class="w-6 h-6 rounded-full border border-border flex-shrink-0" style="background:#FFF5E6;"></div>
+            <p class="text-sm text-chocolate">Классический крем-чиз</p>
+          </div>
+          <div class="radio-card border border-border rounded-xl p-3 flex items-center gap-3" data-filling="cherry" data-color="#8B1A2D" onclick="selectFilling(this)">
+            <div class="w-6 h-6 rounded-full border border-border flex-shrink-0" style="background:#8B1A2D;"></div>
+            <p class="text-sm text-chocolate">Вишнёвое конфи</p>
+          </div>
+          <div class="radio-card border border-border rounded-xl p-3 flex items-center gap-3" data-filling="raspberry" data-color="#C93545" onclick="selectFilling(this)">
+            <div class="w-6 h-6 rounded-full border border-border flex-shrink-0" style="background:#C93545;"></div>
+            <p class="text-sm text-chocolate">Малиновое конфи</p>
+          </div>
+          <div class="radio-card border border-border rounded-xl p-3 flex items-center gap-3" data-filling="strawberry" data-color="#E8627C" onclick="selectFilling(this)">
+            <div class="w-6 h-6 rounded-full border border-border flex-shrink-0" style="background:#E8627C;"></div>
+            <p class="text-sm text-chocolate">Клубничное конфи</p>
+          </div>
+          <div class="radio-card border border-border rounded-xl p-3 flex items-center gap-3" data-filling="blackberry" data-color="#4A2040" onclick="selectFilling(this)">
+            <div class="w-6 h-6 rounded-full border border-border flex-shrink-0" style="background:#4A2040;"></div>
+            <p class="text-sm text-chocolate">Конфи из ежевики</p>
+          </div>
+          <div class="radio-card border border-border rounded-xl p-3 flex items-center gap-3" data-filling="peanut-caramel" data-color="#A0652A" onclick="selectFilling(this)">
+            <div class="w-6 h-6 rounded-full border border-border flex-shrink-0" style="background:#A0652A;"></div>
+            <p class="text-sm text-chocolate">Арахис с карамелью</p>
+          </div>
+          <div class="radio-card border border-border rounded-xl p-3 flex items-center gap-3" data-filling="banana-caramel" data-color="#E8C84A" onclick="selectFilling(this)">
+            <div class="w-6 h-6 rounded-full border border-border flex-shrink-0" style="background:#E8C84A;"></div>
+            <p class="text-sm text-chocolate">Карамелизированный банан</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Inscription -->
+      <div class="bg-white border border-border rounded-2xl p-5">
+        <h3 class="font-serif text-lg font-semibold text-chocolate mb-3">5. Надпись на торте</h3>
+        <input type="text" id="inscriptionInput" maxlength="40" placeholder="С днём рождения!" value="С днём рождения!" class="w-full border border-border rounded-xl px-4 py-3 text-sm text-chocolate placeholder:text-chocolate/30 focus:outline-none focus:border-berry transition" oninput="updateCakeText()">
+        <div class="flex flex-wrap gap-2 mt-3" id="quickTags">
+          <button class="tag-btn text-xs border border-border rounded-full px-3 py-1.5 text-chocolate/70 hover:text-white" onclick="setTag('С днём рождения!')">С днём рождения!</button>
+          <button class="tag-btn text-xs border border-border rounded-full px-3 py-1.5 text-chocolate/70 hover:text-white" onclick="setTag('Люблю тебя ❤️')">Люблю тебя ❤️</button>
+          <button class="tag-btn text-xs border border-border rounded-full px-3 py-1.5 text-chocolate/70 hover:text-white" onclick="setTag('Мамочке')">Мамочке</button>
+          <button class="tag-btn text-xs border border-border rounded-full px-3 py-1.5 text-chocolate/70 hover:text-white" onclick="setTag('Свой рисунок по фото')">Свой рисунок по фото</button>
+        </div>
+      </div>
+      
+      <!-- Conditions -->
+      <div class="bg-white border border-border rounded-2xl p-5">
+        <h3 class="font-serif text-lg font-semibold text-chocolate mb-3">6. Условия заказа</h3>
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-sm font-medium text-chocolate">Срочный заказ</p>
+              <p class="text-xs text-chocolate/50">День в день / на завтра (+300 ₽)</p>
+            </div>
+            <div class="toggle-track" id="urgentToggle" onclick="toggleUrgent()">
+              <div class="toggle-knob"></div>
+            </div>
+          </div>
+          <div class="border-t border-border pt-4">
+            <p class="text-sm font-medium text-chocolate mb-2.5">Получение</p>
+            <div class="grid grid-cols-2 gap-2.5" id="deliveryOptions">
+              <div class="radio-card active border border-border rounded-xl p-3 text-center" data-delivery="pickup" data-price="0" onclick="selectDelivery(this)">
+                <p class="text-xs font-medium text-chocolate">Самовывоз</p>
+                <p class="text-[10px] text-chocolate/50 mt-0.5">ул. Якупова, 55</p>
+              </div>
+              <div class="radio-card border border-border rounded-xl p-3 text-center" data-delivery="delivery" data-price="150" onclick="selectDelivery(this)">
+                <p class="text-xs font-medium text-chocolate">Доставка</p>
+                <p class="text-[10px] text-chocolate/50 mt-0.5">по Бугульме +150 ₽</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio" class="max-w-6xl mx-auto px-4 py-10 md:py-14">
+  <div class="text-center mb-8">
+    <h2 class="font-serif text-3xl md:text-4xl font-semibold text-chocolate mb-2">Мои работы — все фото реальные</h2>
+    <p class="text-chocolate/60 text-sm md:text-base">Каждый торт — единственная копия. Нажми на фото, чтобы увеличить</p>
+  </div>
+  
+  <div class="flex flex-wrap gap-2 justify-center mb-6" id="portfolioFilters">
+    <button class="filter-tab active border border-border rounded-full px-4 py-2 text-xs md:text-sm font-medium text-chocolate" data-filter="all" onclick="filterPortfolio('all', this)">Все работы</button>
+    <button class="filter-tab border border-border rounded-full px-4 py-2 text-xs md:text-sm font-medium text-chocolate" data-filter="bento" onclick="filterPortfolio('bento', this)">Бенто-торты</button>
+    <button class="filter-tab border border-border rounded-full px-4 py-2 text-xs md:text-sm font-medium text-chocolate" data-filter="combo" onclick="filterPortfolio('combo', this)">Комбо-наборы</button>
+    <button class="filter-tab border border-border rounded-full px-4 py-2 text-xs md:text-sm font-medium text-chocolate" data-filter="cupcakes" onclick="filterPortfolio('cupcakes', this)">Капкейки и картошка</button>
+    <button class="filter-tab border border-border rounded-full px-4 py-2 text-xs md:text-sm font-medium text-chocolate" data-filter="big" onclick="filterPortfolio('big', this)">Большие торты</button>
+  </div>
+  
+  <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4" id="portfolioGrid">
+    <div class="portfolio-card bg-white border border-border rounded-2xl overflow-hidden cursor-pointer" data-category="bento" onclick="openLightbox(this)">
+      <div class="aspect-square bg-gradient-to-br from-softberry to-softcaramel flex items-center justify-center p-4">
+        <div class="w-3/4 h-3/4 rounded-full bg-white border-2 border-border flex items-center justify-center">
+          <span class="font-serif text-xs text-chocolate/70 text-center px-2">С 8 Марта!</span>
+        </div>
+      </div>
+      <div class="p-3">
+        <p class="text-xs font-medium text-chocolate">Бенто «Весенний»</p>
+        <button class="text-[10px] text-berry font-medium mt-1 hover:underline" onclick="event.stopPropagation(); wantSimilar('Бенто «Весенний»')">Хочу похожий →</button>
+      </div>
+    </div>
+    <div class="portfolio-card bg-white border border-border rounded-2xl overflow-hidden cursor-pointer" data-category="bento" onclick="openLightbox(this)">
+      <div class="aspect-square bg-gradient-to-br from-softcaramel to-cream flex items-center justify-center p-4">
+        <div class="w-3/4 h-3/4 rounded-full bg-white border-2 border-border flex items-center justify-center">
+          <span class="font-serif text-xs text-chocolate/70 text-center px-2">Люблю тебя ❤️</span>
+        </div>
+      </div>
+      <div class="p-3">
+        <p class="text-xs font-medium text-chocolate">Бенто «Для любимого»</p>
+        <button class="text-[10px] text-berry font-medium mt-1 hover:underline" onclick="event.stopPropagation(); wantSimilar('Бенто «Для любимого»')">Хочу похожий →</button>
+      </div>
+    </div>
+    <div class="portfolio-card bg-white border border-border rounded-2xl overflow-hidden cursor-pointer" data-category="combo" onclick="openLightbox(this)">
+      <div class="aspect-square bg-gradient-to-br from-softberry to-white flex items-center justify-center p-4">
+        <div class="flex gap-2 items-end">
+          <div class="w-12 h-12 rounded-full bg-white border-2 border-border flex items-center justify-center"><span class="text-[8px] text-chocolate/60">♥</span></div>
+          <div class="w-6 h-8 bg-softberry rounded-t-full border border-border"></div>
+          <div class="w-6 h-8 bg-softcaramel rounded-t-full border border-border"></div>
+        </div>
+      </div>
+      <div class="p-3">
+        <p class="text-xs font-medium text-chocolate">Комбо «Нежный набор»</p>
+        <button class="text-[10px] text-berry font-medium mt-1 hover:underline" onclick="event.stopPropagation(); wantSimilar('Комбо «Нежный набор»')">Хочу похожий →</button>
+      </div>
+    </div>
+    <div class="portfolio-card bg-white border border-border rounded-2xl overflow-hidden cursor-pointer" data-category="cupcakes" onclick="openLightbox(this)">
+      <div class="aspect-square bg-gradient-to-br from-softcaramel to-softberry flex items-center justify-center p-4">
+        <div class="flex gap-1.5">
+          <div class="w-7 h-10 bg-white rounded-t-full border border-border"></div>
+          <div class="w-7 h-10 bg-white rounded-t-full border border-border"></div>
+          <div class="w-7 h-10 bg-white rounded-t-full border border-border"></div>
+          <div class="w-7 h-10 bg-white rounded-t-full border border-border"></div>
+        </div>
+      </div>
+      <div class="p-3">
+        <p class="text-xs font-medium text-chocolate">Капкейки ассорти</p>
+        <button class="text-[10px] text-berry font-medium mt-1 hover:underline" onclick="event.stopPropagation(); wantSimilar('Капкейки ассорти')">Хочу похожий →</button>
+      </div>
+    </div>
+    <div class="portfolio-card bg-white border border-border rounded-2xl overflow-hidden cursor-pointer" data-category="bento" onclick="openLightbox(this)">
+      <div class="aspect-square bg-gradient-to-br from-cream to-softcaramel flex items-center justify-center p-4">
+        <div class="w-3/4 h-3/4 rounded-full bg-white border-2 border-border flex items-center justify-center">
+          <span class="font-serif text-xs text-chocolate/70 text-center px-2">Мамочке ♡</span>
+        </div>
+      </div>
+      <div class="p-3">
+        <p class="text-xs font-medium text-chocolate">Бенто «Маме»</p>
+        <button class="text-[10px] text-berry font-medium mt-1 hover:underline" onclick="event.stopPropagation(); wantSimilar('Бенто «Маме»')">Хочу похожий →</button>
+      </div>
+    </div>
+    <div class="portfolio-card bg-white border border-border rounded-2xl overflow-hidden cursor-pointer" data-category="big" onclick="openLightbox(this)">
+      <div class="aspect-square bg-gradient-to-br from-softberry to-softcaramel flex items-center justify-center p-4">
+        <div class="w-3/5 h-3/5 rounded-lg bg-white border-2 border-border flex flex-col items-center justify-center gap-1">
+          <div class="w-4/5 h-3 bg-softberry rounded"></div>
+          <div class="w-4/5 h-3 bg-softcaramel rounded"></div>
+          <div class="w-4/5 h-3 bg-softberry rounded"></div>
+        </div>
+      </div>
+      <div class="p-3">
+        <p class="text-xs font-medium text-chocolate">Большой торт «Ягодный»</p>
+        <button class="text-[10px] text-berry font-medium mt-1 hover:underline" onclick="event.stopPropagation(); wantSimilar('Большой торт «Ягодный»')">Хочу похожий →</button>
+      </div>
+    </div>
+    <div class="portfolio-card bg-white border border-border rounded-2xl overflow-hidden cursor-pointer" data-category="cupcakes" onclick="openLightbox(this)">
+      <div class="aspect-square bg-gradient-to-br from-softcaramel to-cream flex items-center justify-center p-4">
+        <div class="flex flex-col items-center gap-1">
+          <div class="w-10 h-14 bg-white rounded-lg border border-border flex items-center justify-center">
+            <div class="w-6 h-8 bg-caramel/30 rounded-sm"></div>
+          </div>
+          <span class="text-[9px] text-chocolate/50">Картошка</span>
+        </div>
+      </div>
+      <div class="p-3">
+        <p class="text-xs font-medium text-chocolate">Эскимо-картошка</p>
+        <button class="text-[10px] text-berry font-medium mt-1 hover:underline" onclick="event.stopPropagation(); wantSimilar('Эскимо-картошка')">Хочу похожий →</button>
+      </div>
+    </div>
+    <div class="portfolio-card bg-white border border-border rounded-2xl overflow-hidden cursor-pointer" data-category="combo" onclick="openLightbox(this)">
+      <div class="aspect-square bg-gradient-to-br from-softberry to-cream flex items-center justify-center p-4">
+        <div class="flex gap-2 items-end">
+          <div class="w-10 h-10 rounded-full bg-white border-2 border-border flex items-center justify-center"><span class="text-[7px] text-chocolate/60">★</span></div>
+          <div class="w-5 h-7 bg-softberry rounded-t-full border border-border"></div>
+          <div class="w-5 h-7 bg-softcaramel rounded-t-full border border-border"></div>
+          <div class="w-5 h-7 bg-softberry rounded-t-full border border-border"></div>
+        </div>
+      </div>
+      <div class="p-3">
+        <p class="text-xs font-medium text-chocolate">Комбо «Праздничный»</p>
+        <button class="text-[10px] text-berry font-medium mt-1 hover:underline" onclick="event.stopPropagation(); wantSimilar('Комбо «Праздничный»')">Хочу похожий →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATALOG -->
+<section id="catalog" class="max-w-6xl mx-auto px-4 py-10 md:py-14">
+  <div class="text-center mb-8">
+    <h2 class="font-serif text-3xl md:text-4xl font-semibold text-chocolate mb-2">Каталог десертов</h2>
+    <p class="text-chocolate/60 text-sm md:text-base">Дополни заказ или выбери альтернативу</p>
+  </div>
+  
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="bg-white border border-border rounded-2xl p-5">
+      <div class="w-12 h-12 bg-softberry rounded-full flex items-center justify-center mb-3">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="14" r="7" fill="#B83B5E" opacity="0.2"/><path d="M12 4 C10 4 8 6 8 8 L8 12 C8 13 9 14 10 14 L14 14 C15 14 16 13 16 12 L16 8 C16 6 14 4 12 4Z" fill="#B83B5E" opacity="0.6"/><circle cx="12" cy="6" r="2" fill="#C68B59"/></svg>
+      </div>
+      <h3 class="font-serif text-lg font-semibold text-chocolate">Капкейки на заказ</h3>
+      <p class="text-xs text-chocolate/50 mt-1 mb-3">Наборы от 4 шт. Начинки: клубника, малина, вишня, карамель, ежевика</p>
+      <p class="font-semibold text-berry">от 270 ₽/шт</p>
+      <a href="#constructor" class="mt-3 block text-center text-xs font-medium text-berry border border-berry rounded-full py-2 hover:bg-berry hover:text-white transition">Добавить к заказу</a>
+    </div>
+    <div class="bg-white border border-border rounded-2xl p-5">
+      <div class="w-12 h-12 bg-softcaramel rounded-full flex items-center justify-center mb-3">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="9" y="4" width="6" height="16" rx="3" fill="#C68B59" opacity="0.6"/><rect x="11" y="2" width="2" height="4" rx="1" fill="#8B6914"/></svg>
+      </div>
+      <h3 class="font-serif text-lg font-semibold text-chocolate">Эскимо-картошка</h3>
+      <p class="text-xs text-chocolate/50 mt-1 mb-3">Классическая картошка на палочке в шоколадной глазури. От 5 шт.</p>
+      <p class="font-semibold text-berry">250 ₽/шт</p>
+      <button class="mt-3 w-full text-xs font-medium text-caramel border border-caramel rounded-full py-2 hover:bg-caramel hover:text-white transition" onclick="alert('Напишите в WhatsApp для заказа: +7 XXX XXX-XX-XX')">Уточнить</button>
+    </div>
+    <div class="bg-white border border-border rounded-2xl p-5 relative">
+      <span class="absolute top-3 right-3 bg-caramel text-white text-[10px] font-medium px-2 py-0.5 rounded-full">Новинка</span>
+      <div class="w-12 h-12 bg-softcaramel rounded-full flex items-center justify-center mb-3">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="14" rx="8" ry="5" fill="#8B6914" opacity="0.3"/><ellipse cx="12" cy="12" rx="7" ry="4" fill="#C68B59" opacity="0.5"/></svg>
+      </div>
+      <h3 class="font-serif text-lg font-semibold text-chocolate">Пирожное «Картошка»</h3>
+      <p class="text-xs text-chocolate/50 mt-1 mb-3">Нежное пирожное по домашнему рецепту. От 4 шт.</p>
+      <p class="font-semibold text-berry">110 ₽/шт</p>
+      <button class="mt-3 w-full text-xs font-medium text-caramel border border-caramel rounded-full py-2 hover:bg-caramel hover:text-white transition" onclick="alert('Напишите в WhatsApp для заказа: +7 XXX XXX-XX-XX')">Уточнить</button>
+    </div>
+    <div class="bg-white border border-border rounded-2xl p-5">
+      <div class="w-12 h-12 bg-softberry rounded-full flex items-center justify-center mb-3">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="5" y="8" width="14" height="12" rx="2" fill="#B83B5E" opacity="0.2"/><rect x="5" y="6" width="14" height="4" rx="2" fill="#B83B5E" opacity="0.4"/><circle cx="12" cy="5" r="1.5" fill="#C68B59"/></svg>
+      </div>
+      <h3 class="font-serif text-lg font-semibold text-chocolate">Большие торты</h3>
+      <p class="text-xs text-chocolate/50 mt-1 mb-3">Свадебные и юбилейные от 2 кг. 10 начинок на выбор. Индивидуальный расчёт.</p>
+      <p class="font-semibold text-berry">от 2 000 ₽/кг</p>
+      <button class="mt-3 w-full text-xs font-medium text-caramel border border-caramel rounded-full py-2 hover:bg-caramel hover:text-white transition" onclick="alert('Напишите в WhatsApp для заказа: +7 XXX XXX-XX-XX')">Уточнить</button>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" class="max-w-6xl mx-auto px-4 py-10 md:py-14">
+  <div class="text-center mb-8">
+    <h2 class="font-serif text-3xl md:text-4xl font-semibold text-chocolate mb-2">Отзывы клиентов</h2>
+    <p class="text-chocolate/60 text-sm md:text-base">Рейтинг 5.0 ★ на Авито — 37 отзывов</p>
+  </div>
+  
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10">
+    <div class="bg-white border border-border rounded-2xl p-5">
+      <div class="flex items-center gap-1 mb-3">
+        <span class="text-caramel text-sm">★★★★★</span>
+      </div>
+      <p class="text-sm text-chocolate/80 leading-relaxed mb-3">«Заказывала бенто-торт мужу на день рождения. Надпись получилась точно как я хотела, начинка вишнёвая — невероятно вкусная! Спасибо, Настя, ты волшебница!»</p>
+      <p class="text-xs font-medium text-chocolate">Анна</p>
+      <p class="text-[10px] text-chocolate/40">Ноябрь 2026</p>
+    </div>
+    <div class="bg-white border border-border rounded-2xl p-5">
+      <div class="flex items-center gap-1 mb-3">
+        <span class="text-caramel text-sm">★★★★★</span>
+      </div>
+      <p class="text-sm text-chocolate/80 leading-relaxed mb-3">«Брала комбо-набор на детский праздник — торт и 5 капкейков. Дети были в восторге! Всё свежее, красивое, доставили вовремя. Рекомендую!»</p>
+      <p class="text-xs font-medium text-chocolate">Ирина Форышева</p>
+      <p class="text-[10px] text-chocolate/40">Октябрь 2026</p>
+    </div>
+    <div class="bg-white border border-border rounded-2xl p-5">
+      <div class="flex items-center gap-1 mb-3">
+        <span class="text-caramel text-sm">★★★★★</span>
+      </div>
+      <p class="text-sm text-chocolate/80 leading-relaxed mb-3">«Срочно нужен был торт на завтра — Анастасия выручила! Сделала всё быстро, вкусно и красиво. Карамельная начинка — просто бомба. Буду заказывать ещё.»</p>
+      <p class="text-xs font-medium text-chocolate">Дмитрий</p>
+      <p class="text-[10px] text-chocolate/40">Сентябрь 2026</p>
+    </div>
+  </div>
+  
+  <!-- Order conditions -->
+  <div class="bg-white border border-border rounded-2xl p-6 md:p-8">
+    <h3 class="font-serif text-2xl font-semibold text-chocolate mb-4 text-center">Как сделать заказ</h3>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="text-center">
+        <div class="w-10 h-10 bg-softberry rounded-full flex items-center justify-center mx-auto mb-2">
+          <span class="font-serif text-lg font-semibold text-berry">1</span>
+        </div>
+        <p class="text-sm font-medium text-chocolate">Напишите за 3–4 дня</p>
+        <p class="text-xs text-chocolate/50 mt-1">Срочные заказы день в день — от +300 ₽</p>
+      </div>
+      <div class="text-center">
+        <div class="w-10 h-10 bg-softcaramel rounded-full flex items-center justify-center mx-auto mb-2">
+          <span class="font-serif text-lg font-semibold text-caramel">2</span>
+        </div>
+        <p class="text-sm font-medium text-chocolate">Предоплата 50%</p>
+        <p class="text-xs text-chocolate/50 mt-1">Для срочных заказов — 100% предоплата</p>
+      </div>
+      <div class="text-center">
+        <div class="w-10 h-10 bg-softberry rounded-full flex items-center justify-center mx-auto mb-2">
+          <span class="font-serif text-lg font-semibold text-berry">3</span>
+        </div>
+        <p class="text-sm font-medium text-chocolate">Заберите или закажите доставку</p>
+        <p class="text-xs text-chocolate/50 mt-1">Самовывоз: ул. Якупова, 55 • Доставка по Бугульме от 150 ₽</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="border-t border-border mt-10">
+  <div class="max-w-6xl mx-auto px-4 py-8 text-center">
+    <p class="font-serif text-xl font-semibold text-chocolate mb-1">Anastasia Pastry</p>
+    <p class="text-sm text-chocolate/60 mb-3">Частный кондитер Анастасия • г. Бугульма, ул. Якупова, 55</p>
+    <a href="https://www.avito.ru" target="_blank" class="inline-flex items-center gap-1.5 text-sm text-berry font-medium hover:underline">
+      <span>Профиль на Авито</span>
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5 3L9 7L5 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </a>
+    <p class="text-xs text-chocolate/30 mt-4">© 2026 Anastasia Pastry. Все права защищены.</p>
+  </div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <div class="max-w-lg w-full bg-white rounded-2xl p-6 text-center" onclick="event.stopPropagation()">
+    <div class="aspect-square bg-gradient-to-br from-softberry to-softcaramel rounded-xl flex items-center justify-center mb-4">
+      <div class="w-2/3 h-2/3 rounded-full bg-white border-2 border-border flex items-center justify-center">
+        <span class="font-serif text-sm text-chocolate/70 text-center px-4" id="lightboxText">Пример работы</span>
+      </div>
+    </div>
+    <p class="font-serif text-lg font-semibold text-chocolate" id="lightboxTitle">Название работы</p>
+    <button onclick="closeLightbox()" class="mt-4 text-sm text-chocolate/60 hover:text-chocolate">Закрыть ✕</button>
+  </div>
+</div>
+
+<!-- ORDER MODAL -->
+<div class="modal-overlay" id="orderModal">
+  <div class="bg-white rounded-2xl p-6 max-w-md w-full max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
+    <h3 class="font-serif text-2xl font-semibold text-chocolate mb-4">Ваш заказ готов!</h3>
+    <div class="bg-cream border border-border rounded-xl p-4 mb-4">
+      <p class="text-sm text-chocolate whitespace-pre-line leading-relaxed" id="orderText"></p>
+    </div>
+    <div class="space-y-2.5">
+      <a id="whatsappLink" href="#" target="_blank" class="w-full flex items-center justify-center gap-2 bg-[#25D366] text-white font-medium py-3 rounded-full hover:bg-[#20BA5A] transition text-sm">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Отправить в WhatsApp
+      </a>
+      <a id="telegramLink" href="#" target="_blank" class="w-full flex items-center justify-center gap-2 bg-[#0088cc] text-white font-medium py-3 rounded-full hover:bg-[#006daa] transition text-sm">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+        Отправить в Telegram
+      </a>
+      <button onclick="copyOrder()" class="w-full flex items-center justify-center gap-2 border border-border text-chocolate font-medium py-3 rounded-full hover:bg-cream transition text-sm">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+        Скопировать заказ
+      </button>
+      <button onclick="closeOrderModal()" class="w-full text-sm text-chocolate/50 hover:text-chocolate py-2 transition">Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// State
+let state = {
+  format: { name: 'Бенто 10 см', price: 1500 },
+  combo: { name: 'Только торт', price: 0, count: 0 },
+  biscuit: { name: 'Классический ванильный', color: '#F5E6C8' },
+  filling: { name: 'Классический крем-чиз', color: '#FFF5E6' },
+  inscription: 'С днём рождения!',
+  urgent: false,
+  delivery: { name: 'Самовывоз', price: 0 }
+};
+
+// Format selection
+function selectFormat(el) {
+  document.querySelectorAll('#formatOptions .radio-card').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  state.format = { name: el.querySelector('p:first-child').textContent, price: parseInt(el.dataset.price) };
+  updatePrice();
+}
+
+// Combo selection
+function selectCombo(el) {
+  document.querySelectorAll('#comboOptions .radio-card').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  const count = parseInt(el.dataset.combo);
+  state.combo = { name: el.querySelector('p:first-child').textContent, price: parseInt(el.dataset.price), count };
+  updateCupcakesPreview();
+  updatePrice();
+}
+
+// Biscuit selection
+function selectBiscuit(el) {
+  document.querySelectorAll('#biscuitOptions .radio-card').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  state.biscuit = { name: el.querySelector('p:last-child').textContent, color: el.dataset.color };
+  document.getElementById('biscuitLayer').style.background = el.dataset.color;
+}
+
+// Filling selection
+function selectFilling(el) {
+  document.querySelectorAll('#fillingOptions .radio-card').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  state.filling = { name: el.querySelector('p:last-child').textContent, color: el.dataset.color };
+  document.getElementById('fillingLayer').style.background = el.dataset.color;
+}
+
+// Inscription
+function updateCakeText() {
+  const input = document.getElementById('inscriptionInput');
+  const display = document.getElementById('cakeTextDisplay');
+  const text = input.value || ' ';
+  state.inscription = input.value;
+  display.textContent = text;
+  // Auto-scale font size
+  const len = text.length;
+  let size = 18;
+  if (len > 20) size = 14;
+  if (len > 28) size = 12;
+  if (len > 35) size = 10;
+  if (len <= 10) size = 22;
+  display.style.fontSize = size + 'px';
+}
+
+function setTag(text) {
+  document.getElementById('inscriptionInput').value = text;
+  updateCakeText();
+}
+
+// Urgent toggle
+function toggleUrgent() {
+  const toggle = document.getElementById('urgentToggle');
+  toggle.classList.toggle('active');
+  state.urgent = toggle.classList.contains('active');
+  updatePrice();
+}
+
+// Delivery selection
+function selectDelivery(el) {
+  document.querySelectorAll('#deliveryOptions .radio-card').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  state.delivery = { name: el.querySelector('p:first-child').textContent, price: parseInt(el.dataset.price) };
+  updatePrice();
+}
+
+// Cupcakes preview
+function updateCupcakesPreview() {
+  const wrap = document.getElementById('cupcakesPreview');
+  const icons = document.getElementById('cupcakesIcons');
+  if (state.combo.count === 0) {
+    wrap.style.display = 'none';
+    return;
+  }
+  wrap.style.display = 'block';
+  icons.innerHTML = '';
+  const count = state.combo.count;
+  for (let i = 0; i < count; i++) {
+    const colors = ['#F5E1E8', '#FDF0E3', '#F5E1E8', '#FDF0E3', '#F5E1E8'];
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('width', '20');
+    svg.setAttribute('height', '28');
+    svg.setAttribute('viewBox', '0 0 20 28');
+    svg.innerHTML = `<path d="M3 12 L5 26 L15 26 L17 12 Z" fill="#F5EDE0" stroke="#D4C4A8" stroke-width="0.5"/><ellipse cx="10" cy="12" rx="8" ry="5" fill="${colors[i]}" stroke="#EBE3D5" stroke-width="0.5"/><circle cx="10" cy="8" r="1.5" fill="#B83B5E" opacity="0.6"/>`;
+    icons.appendChild(svg);
+  }
+}
+
+// Price calculation
+function updatePrice() {
+  const base = state.format.price;
+  const combo = state.combo.price;
+  const urgent = state.urgent ? 300 : 0;
+  const delivery = state.delivery.price;
+  const total = base + combo + urgent + delivery;
+  
+  document.getElementById('totalPrice').textContent = total.toLocaleString('ru-RU') + ' ₽';
+  
+  const prepayPercent = state.urgent ? 100 : 50;
+  const prepay = Math.round(total * prepayPercent / 100);
+  document.getElementById('prepayLabel').textContent = `Предоплата ${prepayPercent}%:`;
+  document.getElementById('prepayPrice').textContent = prepay.toLocaleString('ru-RU') + ' ₽';
+}
+
+// Order modal
+function openOrderModal() {
+  const total = state.format.price + state.combo.price + (state.urgent ? 300 : 0) + state.delivery.price;
+  const prepayPercent = state.urgent ? 100 : 50;
+  const prepay = Math.round(total * prepayPercent / 100);
+  
+  const orderText = `🎂 Заказ Anastasia Pastry
+
+📦 Формат: ${state.format.name}
+🧁 Комбо: ${state.combo.name}
+🍰 Бисквит: ${state.biscuit.name}
+🍓 Начинка: ${state.filling.name}
+✍️ Надпись: ${state.inscription || '—'}
+⚡ Срочный: ${state.urgent ? 'Да (+300 ₽)' : 'Нет'}
+🚗 Получение: ${state.delivery.name}${state.delivery.price ? ' (+' + state.delivery.price + ' ₽)' : ''}
+
+💰 Итого: ${total.toLocaleString('ru-RU')} ₽
+💳 Предоплата ${prepayPercent}%: ${prepay.toLocaleString('ru-RU')} ₽`;
+
+  document.getElementById('orderText').textContent = orderText;
+  
+  const encoded = encodeURIComponent(orderText);
+  document.getElementById('whatsappLink').href = `https://wa.me/?text=${encoded}`;
+  document.getElementById('telegramLink').href = `https://t.me/share/url?text=${encoded}`;
+  
+  document.getElementById('orderModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeOrderModal() {
+  document.getElementById('orderModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function copyOrder() {
+  const text = document.getElementById('orderText').textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = event.target.closest('button');
+    const orig = btn.innerHTML;
+    btn.innerHTML = '<span>✓ Скопировано!</span>';
+    setTimeout(() => btn.innerHTML = orig, 1500);
+  });
+}
+
+// Portfolio filter
+function filterPortfolio(category, btn) {
+  document.querySelectorAll('#portfolioFilters .filter-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  
+  document.querySelectorAll('#portfolioGrid .portfolio-card').forEach(card => {
+    if (category === 'all' || card.dataset.category === category) {
+      card.style.display = '';
+      card.classList.add('animate-in');
+    } else {
+      card.style.display = 'none';
+    }
+  });
+}
+
+// Lightbox
+function openLightbox(card) {
+  const title = card.querySelector('p:first-child').textContent;
+  document.getElementById('lightboxTitle').textContent = title;
+  document.getElementById('lightboxText').textContent = title;
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// Want similar
+function wantSimilar(name) {
+  document.getElementById('inscriptionInput').value = name;
+  updateCakeText();
+  document.getElementById('constructor').scrollIntoView({ behavior: 'smooth' });
+}
+
+// Close modals on Escape
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    closeLightbox();
+    closeOrderModal();
+  }
+});
+
+// Close modal on overlay click
+document.getElementById('orderModal').addEventListener('click', (e) => {
+  if (e.target === document.getElementById('orderModal')) closeOrderModal();
+});
+
+// Init
+updateCakeText();
+updatePrice();
+</script>
+</body>
+</html>
